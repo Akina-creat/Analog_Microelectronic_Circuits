@@ -1,0 +1,18 @@
+* V2 AC: 1k/100nF and single pole feedback
+Vin in 0 AC 1
+R1 in lp 1k
+C1 lp 0 100n
+C2 in hp 100n
+R2 hp 0 1k
+.param F=0.09
+E1 a 0 in ret 100
+R3 a out 1k
+C3 out 0 1.59154943u
+E2 ret 0 out 0 {F}
+.step param F list 0 .09 .49
+.ac dec 200 1 1Meg
+.meas ac low find mag(V(lp)) at 1591.55
+.meas ac high find mag(V(hp)) at 1591.55
+.meas ac mid find mag(V(out)) at 1
+.meas ac cut when mag(V(out))={100/(1+100*F)/sqrt(2)}
+.end

@@ -1,0 +1,21 @@
+* V2 static transfer
+Vx x 0 0
+Vg g 0 3
+M1 x g 0 0 N1 W=1m L=1m
+.model N1 NMOS(Level=1 Vto=1 Kp=2m Lambda=0)
+Rin x m 10k
+Rf out m 20k
+Bop out 0 V=limit(-1e5*V(m),-10,10)
+Rg p 0 10k
+Rfb non p 20k
+Bop2 non 0 V=limit(1e5*(V(x)-V(p)),-10,10)
+.dc Vx 0 6 .01
+
+.meas dc drain1 find Id(M1) at 1
+.meas dc drain2 find Id(M1) at 2
+.meas dc drain3 find Id(M1) at 3
+.meas dc inv find V(out) at 1
+.meas dc gain find V(non) at 1
+.meas dc sat find V(non) at 4
+.end
+
