@@ -1,0 +1,27 @@
+* V2 diode and BJT sweep
+.param peak=5
+Vin in 0 SINE(0 {peak} 1k)
+D1 in half DS
+R1 half 0 1k
+R2 in lim 1k
+D2 lim 0 DS
+D3 0 lim DS
+D4 in pos DS
+D5 0 pos DS
+D6 neg in DS
+D7 neg 0 DS
+R3 pos neg 1k
+.model DS D(Is=1p N=1 Rs=1)
+Vcc rail 0 12
+Ib 0 base 30u
+Vdrive ac 0 SINE(0 {peak*1m} 1k)
+Edrive b buf ac 0 1
+Ebuf buf 0 base 0 1
+* isolate bias current source from injected AC using a matched replica
+Qref rail base 0 QB
+Q1 c b 0 QB
+Rc rail c 2k
+.model QB NPN(Is=1e-15 Bf=100)
+.temp 27
+.op
+.end

@@ -1,0 +1,13 @@
+* diode and transistor curves
+Vd d 0 0
+D1 d 0 DX
+.model DX D(Is=1p N=1 Rs=1)
+Vg g 0 3
+M1 d g 0 0 MX W=1m L=1m
+.model MX NMOS(Vto=1 Kp=2m)
+Ib 0 b 30u
+Q1 d b 0 QB
+.model QB NPN(Is=1e-15 Bf=100)
+.save I(D1) Ic(Q1) Id(M1)
+.dc Vd 0 12 .005
+.end
